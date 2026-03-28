@@ -1,0 +1,86 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // 辅助函数：获取用户角色
+    function getUserRole() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role;
+    }
+    
+    function isAdmin() {
+      return request.auth != null && getUserRole() == 'admin';
+    }
+    
+    function isManager() {
+      return request.auth != null && (getUserRole() == 'admin' || getUserRole() == 'manager');
+    }
+    
+    function isLoggedIn() {
+      return request.auth != null;
+    }
+    
+    function isOwner(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+    
+    // users 集合权限
+    match /users/{userId} {
+      // 用户可以读取自己的信息
+      allow read: if isLoggedIn() && (isOwner(userId) || isAdmin());
+      // 只有管理员可以创建、更新、删除用户
+      allow create: if isAdmin();
+      allow update: if isAdmin() || isOwner(userId);
+      allow delete: if isAdmin();
+    }
+    
+    // properties 集合权限
+    match /properties/{propertyId} {
+      // 所有登录用户可以读取
+      allow read: if isLoggedIn();
+      // 只有管理员和经理可以创建、更新
+      allow create: if isManager();
+      allow update: if isManager();
+      // 只有管理员可以删除（软删除通过更新实现）
+      allow delete: if isAdmin();
+    }
+    
+    // tenants 集合权限
+    match /tenants/{tenantId} {
+      // 所有登录用户可以读取
+      allow read: if isLoggedIn();
+      // 只有管理员和经理可以创建、更新
+      allow create: if isManager();
+      allow update: if isManager();
+      // 只有管理员可以删除
+      allow delete: if isAdmin();
+    }
+    
+    // payments 集合权限
+    match /payments/{paymentId} {
+      // 所有登录用户可以读取
+      allow read: if isLoggedIn();
+      // 只有管理员和经理可以创建、更新
+      allow create: if isManager();
+      allow update: if isManager();
+      allow delete: if isAdmin();
+    }
+    
+    // notifications 集合权限
+    match /notifications/{notificationId} {
+      // 所有登录用户可以读取自己的通知
+      allow read: if isLoggedIn() && resource.data.userId == request.auth.uid;
+      // 系统可以创建通知
+      allow create: if true;
+      allow update: if isOwner(resource.data.userId);
+      allow delete: if isOwner(resource.data.userId) || isAdmin();
+    }
+    
+    // settings 集合权限（系统配置）
+    match /settings/{settingId} {
+      // 所有登录用户可以读取
+      allow read: if isLoggedIn();
+      // 只有管理员可以更新
+      allow update: if isAdmin();
+    }
+  }
+}

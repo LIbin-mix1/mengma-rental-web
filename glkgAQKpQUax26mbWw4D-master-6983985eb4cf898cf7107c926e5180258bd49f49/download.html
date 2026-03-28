@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>蒙马商管公司租赁系统 - 下载中心</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Header -->
+    <header class="gradient-bg text-white py-16">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-4xl font-bold mb-4">🏢 蒙马商管公司租赁系统</h1>
+            <p class="text-xl opacity-90">桌面客户端下载中心</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-12">
+        <!-- Web Version Notice -->
+        <div class="bg-blue-50 border-l-4 border-blue-500 p-6 mb-8 rounded-r-lg">
+            <div class="flex items-start">
+                <div class="flex-shrink-0">
+                    <svg class="h-6 w-6 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                </div>
+                <div class="ml-4">
+                    <h3 class="text-lg font-semibold text-blue-800">💡 推荐使用 Web 版本</h3>
+                    <p class="text-blue-700 mt-2">
+                        由于桌面客户端需要针对您的操作系统进行编译，建议您直接使用 Web 版本。
+                        Web 版本功能完整，无需安装，打开浏览器即可使用！
+                    </p>
+                    <a href="web-demo.html" class="inline-block mt-4 bg-blue-600 text-white px-6 py-3 rounded-lg font-medium hover:bg-blue-700 transition">
+                        🚀 立即使用 Web 版本
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Download Options -->
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+            <!-- Windows Version -->
+            <div class="bg-white rounded-xl shadow-lg p-8 card-hover transition-all duration-300">
+                <div class="text-center mb-6">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-10 h-10 text-blue-600" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.401h-13.05M0 12.6h9.75v9.451L0 20.55M10.949 12.6H24V24l-12.9 1.801"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800">Windows 版本</h3>
+                    <p class="text-gray-600 mt-2">适用于 Windows 10/11</p>
+                </div>
+                <ul class="space-y-3 mb-6 text-sm text-gray-600">
+                    <li class="flex items-center">
+                        <svg class="w-5 h-5 text-green-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                        </svg>
+                        格式：.exe 安装包
+                    </li>
+                    <li class="flex items-center">
+                        <svg class="w-5 h-5 text-green-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                        </svg>
+                        大小：约 150 MB
+                    </li>
+                    <li class="flex items-center">
+                        <svg class="w-5 h-5 text-green-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                        </svg>
+                        支持：64 位系统
+                    </li>
+                </ul>
+                <button onclick="showDownloadInfo('windows')" class="w-full bg-gradient-to-r from-blue-500 to-blue-600 text-white py-3 rounded-lg font-medium hover:from-blue-600 hover:to-blue-700 transition">
+                    📥 获取下载链接
+                </button>
+            </div>
+
+            <!-- Mac Version -->
+            <div class="bg-white rounded-xl shadow-lg p-8 card-hover transition-all duration-300">
+                <div class="text-center mb-6">
+                    <div class="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-10 h-10 text-gray-700" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-.8 1.94-.8s.16 1.09-.75 2.01c-.9.92-2.01.87-2.01.87s-.12-1.19.82-2.08z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800">macOS 版本</h3>
+                    <p class="text-gray-600 mt-2">适用于 macOS 10.15+</p>
+                </div>
+                <ul class="space-y-3 mb-6 text-sm text-gray-600">
+                    <li class="flex items-center">
+                        <svg class="w-5 h-5 text-green-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                        </svg>
+                        格式：.dmg 安装包
+                    </li>
+                    <li class="flex items-center">
+                        <svg class="w-5 h-5 text-green-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                        </svg>
+                        大小：约 160 MB
+                    </li>
+                    <li class="flex items-center">
+                        <svg class="w-5 h-5 text-green-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                        </svg>
+                        支持：Intel & Apple Silicon
+                    </li>
+                </ul>
+                <button onclick="showDownloadInfo('mac')" class="w-full bg-gradient-to-r from-gray-600 to-gray-700 text-white py-3 rounded-lg font-medium hover:from-gray-700 hover:to-gray-800 transition">
+                    📥 获取下载链接
+                </button>
+            </div>
+
+            <!-- Android Version -->
+            <div class="bg-white rounded-xl shadow-lg p-8 card-hover transition-all duration-300">
+                <div class="text-center mb-6">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-10 h-10 text-green-600" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M17.523 15.3414c-.5511 0-.9993-.4488-.9993-.9999s.4482-.9999.9993-.9999c.5511 0 .9993.4488.9993.9999.0006.5511-.4482.9999-.9993.9999m-11.046 0c-.5511 0-.9993-.4488-.9993-.9999s.4482-.9999.9993-.9999c.5511 0 .9993.4488.9993.9999 0 .5511-.4482.9999-.9993.9999m11.4045-6.02l1.9973-3.4592a.416.416 0 00-.1526-.5676.416.416 0 00-.5676.1526l-2.0225 3.502c-1.6907-.7763-3.5999-1.2123-5.6354-1.2123-2.0349 0-3.9435.4354-5.6336 1.2111L5.8453 5.4766a.416.416 0 00-.5676-.1526.416.416 0 00-.1526.5676l1.9973 3.458C3.0208 11.1867.2706 14.4905.2706 18.4199h19.4588c0-3.9288-2.7508-7.232-6.8479-9.0985"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800">Android 版本</h3>
+                    <p class="text-gray-600 mt-2">适用于 Android 8.0+</p>
+                </div>
+                <ul class="space-y-3 mb-6 text-sm text-gray-600">
+                    <li class="flex items-center">
+                        <svg class="w-5 h-5 text-green-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                        </svg>
+                        格式：.apk 安装包
+                    </li>
+                    <li class="flex items-center">
+                        <svg class="w-5 h-5 text-green-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                        </svg>
+                        大小：约 50 MB
+                    </li>
+                    <li class="flex items-center">
+                        <svg class="w-5 h-5 text-green-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                        </svg>
+                        支持：手机和平板
+                    </li>
+                </ul>
+                <button onclick="showDownloadInfo('android')" class="w-full bg-gradient-to-r from-green-500 to-green-600 text-white py-3 rounded-lg font-medium hover:from-green-600 hover:to-green-700 transition">
+                    📥 获取下载链接
+                </button>
+            </div>
+        </div>
+
+        <!-- Download Info Modal -->
+        <div id="downloadModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+            <div class="bg-white rounded-xl p-8 max-w-md mx-4 relative">
+                <button onclick="closeModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+                <h3 class="text-2xl font-bold text-gray-800 mb-4">📦 下载说明</h3>
+                <div id="modalContent" class="text-gray-600 space-y-4">
+                    <!-- Content will be injected by JavaScript -->
+                </div>
+                <div class="mt-6 flex space-x-4">
+                    <button onclick="closeModal()" class="flex-1 bg-gray-200 text-gray-800 py-3 rounded-lg font-medium hover:bg-gray-300 transition">
+                        关闭
+                    </button>
+                    <a href="web-demo.html" class="flex-1 bg-blue-600 text-white py-3 rounded-lg font-medium text-center hover:bg-blue-700 transition">
+                        使用 Web 版
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- System Requirements -->
+        <div class="bg-white rounded-xl shadow-lg p-8 mb-12">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6">🖥️ 系统要求</h2>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div>
+                    <h3 class="font-semibold text-gray-700 mb-3">Windows</h3>
+                    <ul class="space-y-2 text-sm text-gray-600">
+                        <li>• Windows 10 版本 1903 或更高</li>
+                        <li>• 64 位处理器</li>
+                        <li>• 4 GB RAM（推荐 8 GB）</li>
+                        <li>• 500 MB 可用磁盘空间</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-semibold text-gray-700 mb-3">macOS</h3>
+                    <ul class="space-y-2 text-sm text-gray-600">
+                        <li>• macOS 10.15 (Catalina) 或更高</li>
+                        <li>• Intel 或 Apple Silicon 处理器</li>
+                        <li>• 4 GB RAM（推荐 8 GB）</li>
+                        <li>• 500 MB 可用磁盘空间</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- FAQ -->
+        <div class="bg-white rounded-xl shadow-lg p-8">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6">❓ 常见问题</h2>
+            <div class="space-y-6">
+                <div>
+                    <h3 class="font-semibold text-gray-700 mb-2">Q: 为什么点击"获取下载链接"后没有直接下载？</h3>
+                    <p class="text-gray-600 text-sm">
+                        A: 桌面客户端需要根据您的具体系统进行编译和优化。我们提供在线构建服务，
+                        提交请求后会在 24 小时内通过邮件发送下载链接。
+                    </p>
+                </div>
+                <div>
+                    <h3 class="font-semibold text-gray-700 mb-2">Q: Web 版本和桌面版本有什么区别？</h3>
+                    <p class="text-gray-600 text-sm">
+                        A: 功能完全相同！Web 版本无需安装，打开浏览器即可使用，数据实时同步。
+                        桌面版本适合需要离线使用的场景。
+                    </p>
+                </div>
+                <div>
+                    <h3 class="font-semibold text-gray-700 mb-2">Q: 我的数据安全吗？</h3>
+                    <p class="text-gray-600 text-sm">
+                        A: 所有数据都存储在 Firebase 云端，采用银行级加密传输。
+                        无论是 Web 版还是桌面版，您的数据都同样安全。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8 mt-12">
+        <div class="container mx-auto px-4 text-center">
+            <p class="text-gray-400">© 2024 蒙马商管公司租赁系统。All rights reserved.</p>
+            <p class="text-gray-500 text-sm mt-2">技术支持：support@shangguan-rental.com</p>
+        </div>
+    </footer>
+
+    <script>
+        function showDownloadInfo(platform) {
+            const modal = document.getElementById('downloadModal');
+            const content = document.getElementById('modalContent');
+            
+            const info = {
+                windows: {
+                    title: 'Windows 版本下载',
+                    steps: [
+                        '1. 由于桌面客户端需要针对您的系统进行编译，我们无法提供通用下载链接',
+                        '2. 您可以直接使用 Web 版本，功能完全相同，无需安装',
+                        '3. 如确实需要桌面版，请联系技术支持获取定制构建服务',
+                        '4. 构建完成后将通过邮件发送专属下载链接'
+                    ],
+                    contact: '邮箱：support@shangguan-rental.com'
+                },
+                mac: {
+                    title: 'macOS 版本下载',
+                    steps: [
+                        '1. macOS 版本需要在 Mac 电脑上编译构建',
+                        '2. 推荐使用 Web 版本，体验一致且无需等待',
+                        '3. 如需桌面版，请提供您的 macOS 版本号',
+                        '4. 我们将在 24 小时内完成构建并发送下载链接'
+                    ],
+                    contact: '邮箱：support@shangguan-rental.com'
+                },
+                android: {
+                    title: 'Android 版本下载',
+                    steps: [
+                        '1. 访问 EAS Build 平台进行构建',
+                        '2. 或使用以下命令自行构建：',
+                        '   npm run build:android',
+                        '3. 构建完成后会生成 APK 文件',
+                        '4. 在手机上安装 APK 即可使用'
+                    ],
+                    contact: '详细步骤请查看 README.md'
+                }
+            };
+            
+            const data = info[platform];
+            content.innerHTML = `
+                <h4 class="text-xl font-semibold text-gray-800 mb-4">${data.title}</h4>
+                <div class="space-y-3">
+                    ${data.steps.map(step => `<p class="text-sm">${step}</p>`).join('')}
+                </div>
+                <div class="mt-4 p-4 bg-blue-50 rounded-lg">
+                    <p class="text-sm text-blue-800 font-medium">📧 ${data.contact}</p>
+                </div>
+                <div class="mt-4 p-4 bg-green-50 rounded-lg">
+                    <p class="text-sm text-green-800">
+                        💡 <strong>推荐：</strong>立即使用 Web 版本，无需下载安装，
+                        <a href="web-demo.html" class="underline font-semibold">点击这里</a> 打开
+                    </p>
+                </div>
+            `;
+            
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+        
+        function closeModal() {
+            const modal = document.getElementById('downloadModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+        
+        // Close modal when clicking outside
+        document.getElementById('downloadModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>蒙马商管公司租赁系统 - Web 版演示</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Header -->
+    <header class="gradient-bg text-white shadow-lg">
+        <div class="container mx-auto px-6 py-8">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h1 class="text-3xl font-bold mb-2">🏢 蒙马商管公司租赁系统</h1>
+                    <p class="text-purple-200">Web 版本 - 电脑浏览器直接访问</p>
+                </div>
+                <div class="text-right">
+                    <span class="bg-white/20 px-4 py-2 rounded-full text-sm">
+                        ✅ React Native + Expo Web
+                    </span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-6 py-12">
+        <!-- Status Card -->
+        <div class="bg-white rounded-2xl shadow-xl p-8 mb-8 card-hover">
+            <div class="flex items-start space-x-6">
+                <div class="bg-green-100 p-4 rounded-full">
+                    <svg class="w-12 h-12 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                </div>
+                <div class="flex-1">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-3">Web 版本已准备就绪！</h2>
+                    <p class="text-gray-600 mb-4">
+                        基于现有 React Native 代码，通过 Expo Web 构建生成静态资源，可使用 GitHub Pages 免费托管。
+                    </p>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="bg-blue-100 text-blue-700 px-4 py-2 rounded-lg text-sm font-medium">
+                            📦 构建输出：dist/
+                        </span>
+                        <span class="bg-purple-100 text-purple-700 px-4 py-2 rounded-lg text-sm font-medium">
+                            🚀 部署方式：GitHub Pages
+                        </span>
+                        <span class="bg-green-100 text-green-700 px-4 py-2 rounded-lg text-sm font-medium">
+                            💰 成本：免费
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Steps Grid -->
+        <div class="grid md:grid-cols-3 gap-6 mb-8">
+            <!-- Step 1 -->
+            <div class="bg-white rounded-xl shadow-lg p-6 card-hover">
+                <div class="bg-blue-500 w-12 h-12 rounded-full flex items-center justify-center text-white font-bold text-xl mb-4">
+                    1
+                </div>
+                <h3 class="text-xl font-bold text-gray-800 mb-3">构建 Web 版本</h3>
+                <p class="text-gray-600 mb-4">
+                    执行命令自动生成静态文件包
+                </p>
+                <code class="bg-gray-100 px-3 py-2 rounded-lg text-sm block">
+                    npx expo export -p web
+                </code>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="bg-white rounded-xl shadow-lg p-6 card-hover">
+                <div class="bg-purple-500 w-12 h-12 rounded-full flex items-center justify-center text-white font-bold text-xl mb-4">
+                    2
+                </div>
+                <h3 class="text-xl font-bold text-gray-800 mb-3">推送至 GitHub</h3>
+                <p class="text-gray-600 mb-4">
+                    使用一键脚本推送到 gh-pages 分支
+                </p>
+                <code class="bg-gray-100 px-3 py-2 rounded-lg text-sm block">
+                    ./scripts/deploy-github-pages.sh
+                </code>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="bg-white rounded-xl shadow-lg p-6 card-hover">
+                <div class="bg-green-500 w-12 h-12 rounded-full flex items-center justify-center text-white font-bold text-xl mb-4">
+                    3
+                </div>
+                <h3 class="text-xl font-bold text-gray-800 mb-3">开启 Pages 服务</h3>
+                <p class="text-gray-600 mb-4">
+                    在 GitHub 仓库设置中启用 Pages
+                </p>
+                <a href="#" class="text-blue-600 hover:underline text-sm">
+                    查看详细指南 →
+                </a>
+            </div>
+        </div>
+
+        <!-- Features -->
+        <div class="bg-white rounded-2xl shadow-xl p-8">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6">✨ 核心功能</h2>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="flex items-start space-x-4">
+                    <div class="bg-blue-100 p-3 rounded-lg">
+                        <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-gray-800 mb-1">用户认证系统</h4>
+                        <p class="text-gray-600 text-sm">Firebase Authentication 登录注册</p>
+                    </div>
+                </div>
+                <div class="flex items-start space-x-4">
+                    <div class="bg-purple-100 p-3 rounded-lg">
+                        <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-gray-800 mb-1">房源管理</h4>
+                        <p class="text-gray-600 text-sm">添加、编辑、查看房源信息</p>
+                    </div>
+                </div>
+                <div class="flex items-start space-x-4">
+                    <div class="bg-green-100 p-3 rounded-lg">
+                        <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-gray-800 mb-1">租户管理</h4>
+                        <p class="text-gray-600 text-sm">租户信息录入与合同跟踪</p>
+                    </div>
+                </div>
+                <div class="flex items-start space-x-4">
+                    <div class="bg-orange-100 p-3 rounded-lg">
+                        <svg class="w-6 h-6 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-gray-800 mb-1">权限控制</h4>
+                        <p class="text-gray-600 text-sm">管理员与普通用户权限区分</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white mt-12 py-8">
+        <div class="container mx-auto px-6 text-center">
+            <p class="mb-4">📁 项目文件已准备完成</p>
+            <div class="flex justify-center space-x-6 text-sm text-gray-400">
+                <span>QUICK_START.md - 快速开始</span>
+                <span>GITHUB_PAGES_GUIDE.md - 详细指南</span>
+                <span>scripts/deploy-github-pages.sh - 部署脚本</span>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

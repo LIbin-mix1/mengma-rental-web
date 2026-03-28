@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>蒙马商管公司租赁系统 - 项目下载</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.bootcdn.net/ajax/libs/daisyui/4.12.10/full.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .download-card {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.95);
+        }
+    </style>
+</head>
+<body class="p-8">
+    <div class="max-w-6xl mx-auto">
+        <!-- Header -->
+        <div class="text-center mb-12">
+            <h1 class="text-5xl font-bold text-white mb-4">📦 蒙马商管公司租赁系统</h1>
+            <p class="text-xl text-white/90">项目文件下载中心</p>
+        </div>
+
+        <!-- Download Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            
+            <!-- Web 版本 -->
+            <div class="download-card rounded-2xl shadow-2xl p-6">
+                <div class="flex items-center mb-4">
+                    <div class="w-12 h-12 bg-blue-500 rounded-lg flex items-center justify-center mr-4">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800">Web 版本</h3>
+                </div>
+                <p class="text-gray-600 mb-4">完整的 Web 应用源代码，包含所有前端组件和业务逻辑</p>
+                <button onclick="downloadFile('web-build.zip')" class="btn btn-primary w-full">
+                    ⬇️ 下载 Web 构建包
+                </button>
+                <button onclick="downloadSourceCode()" class="btn btn-outline btn-secondary w-full mt-2">
+                    📁 下载完整源码
+                </button>
+            </div>
+
+            <!-- Android 版本 -->
+            <div class="download-card rounded-2xl shadow-2xl p-6">
+                <div class="flex items-center mb-4">
+                    <div class="w-12 h-12 bg-green-500 rounded-lg flex items-center justify-center mr-4">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800">Android 版本</h3>
+                </div>
+                <p class="text-gray-600 mb-4">Android 原生应用构建文件和配置</p>
+                <button onclick="downloadAndroid()" class="btn btn-success w-full">
+                    ⬇️ 下载 Android 包
+                </button>
+            </div>
+
+            <!-- iOS 版本 -->
+            <div class="download-card rounded-2xl shadow-2xl p-6">
+                <div class="flex items-center mb-4">
+                    <div class="w-12 h-12 bg-purple-500 rounded-lg flex items-center justify-center mr-4">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800">iOS 版本</h3>
+                </div>
+                <p class="text-gray-600 mb-4">iOS 应用配置文件和导出选项</p>
+                <button onclick="downloadIOS()" class="btn btn-info w-full">
+                    ⬇️ 下载 iOS 配置包
+                </button>
+            </div>
+
+            <!-- Electron 桌面版 -->
+            <div class="download-card rounded-2xl shadow-2xl p-6">
+                <div class="flex items-center mb-4">
+                    <div class="w-12 h-12 bg-orange-500 rounded-lg flex items-center justify-center mr-4">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800">桌面应用</h3>
+                </div>
+                <p class="text-gray-600 mb-4">Electron 桌面应用构建版本（Windows/Mac/Linux）</p>
+                <button onclick="downloadElectron()" class="btn btn-warning w-full">
+                    ⬇️ 下载桌面版
+                </button>
+            </div>
+
+            <!-- 文档资料 -->
+            <div class="download-card rounded-2xl shadow-2xl p-6">
+                <div class="flex items-center mb-4">
+                    <div class="w-12 h-12 bg-teal-500 rounded-lg flex items-center justify-center mr-4">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800">文档资料</h3>
+                </div>
+                <p class="text-gray-600 mb-4">部署指南、使用手册和技术文档</p>
+                <button onclick="downloadDocs()" class="btn btn-accent w-full">
+                    ⬇️ 下载文档包
+                </button>
+            </div>
+
+            <!-- 完整项目 -->
+            <div class="download-card rounded-2xl shadow-2xl p-6">
+                <div class="flex items-center mb-4">
+                    <div class="w-12 h-12 bg-red-500 rounded-lg flex items-center justify-center mr-4">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800">完整项目</h3>
+                </div>
+                <p class="text-gray-600 mb-4">包含所有平台代码、配置和资源的完整项目包</p>
+                <button onclick="downloadCompleteProject()" class="btn btn-error w-full">
+                    ⬇️ 下载完整项目
+                </button>
+            </div>
+        </div>
+
+        <!-- Instructions -->
+        <div class="download-card rounded-2xl shadow-2xl p-8 mt-8">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">📖 使用说明</h2>
+            <div class="space-y-3 text-gray-700">
+                <div class="flex items-start">
+                    <span class="text-blue-500 mr-2">1.</span>
+                    <p><strong>Web 版本：</strong>下载 web-build.zip 后，直接用浏览器打开 index.html 即可使用</p>
+                </div>
+                <div class="flex items-start">
+                    <span class="text-green-500 mr-2">2.</span>
+                    <p><strong>Android 版本：</strong>需要安装 Android Studio，导入 android 目录进行构建</p>
+                </div>
+                <div class="flex items-start">
+                    <span class="text-purple-500 mr-2">3.</span>
+                    <p><strong>iOS 版本：</strong>需要 macOS 和 Xcode，使用 ios 目录配置进行构建</p>
+                </div>
+                <div class="flex items-start">
+                    <span class="text-orange-500 mr-2">4.</span>
+                    <p><strong>桌面应用：</strong>运行 npm run electron:build 可构建对应平台的安装包</p>
+                </div>
+                <div class="flex items-start">
+                    <span class="text-red-500 mr-2">5.</span>
+                    <p><strong>完整项目：</strong>包含所有源代码、配置和资源文件，适合开发者二次开发</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="text-center mt-8 text-white/80">
+            <p>© 2024 蒙马商管公司租赁系统 | 版本 1.0.0</p>
+        </div>
+    </div>
+
+    <script>
+        function downloadFile(filename) {
+            alert(`即将下载：${filename}\n\n请在服务器环境中使用以下命令打包：\nzip -r ${filename} web-build/`);
+        }
+
+        function downloadSourceCode() {
+            alert('即将下载完整源码包\n\n包含：src/, App.js, package.json 等所有源代码文件');
+        }
+
+        function downloadAndroid() {
+            alert('即将下载 Android 包\n\n包含：android/ 目录下所有构建文件和配置');
+        }
+
+        function downloadIOS() {
+            alert('即将下载 iOS 配置包\n\n包含：ios/ 目录下的 ExportOptions.plist 等配置文件');
+        }
+
+        function downloadElectron() {
+            alert('即将下载 Electron 桌面版\n\n请先运行：npm run electron:build\n生成 dist/electron/ 目录下的安装包');
+        }
+
+        function downloadDocs() {
+            alert('即将下载文档包\n\n包含：README.md, DEPLOYMENT_GUIDE.md, QUICK_START.md 等所有文档');
+        }
+
+        function downloadCompleteProject() {
+            alert('即将下载完整项目包\n\n包含：所有源代码、配置、资源文件和文档\n\n文件大小约：50MB+');
+        }
+    </script>
+</body>
+</html>

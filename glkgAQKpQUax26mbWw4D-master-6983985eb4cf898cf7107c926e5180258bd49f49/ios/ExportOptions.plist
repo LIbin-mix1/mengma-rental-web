@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <!-- 分发方式：app-store, ad-hoc, enterprise, development -->
+    <key>method</key>
+    <string>app-store</string>
+    
+    <!-- 团队 ID -->
+    <key>teamID</key>
+    <string>YOUR_TEAM_ID</string>
+    
+    <!-- 上传符号表到 Apple -->
+    <key>uploadSymbols</key>
+    <true/>
+    
+    <!-- 上传比特码到 Apple -->
+    <key>uploadBitcode</key>
+    <false/>
+    
+    <!-- 应用标识符 -->
+    <key>provisioningProfiles</key>
+    <dict>
+        <key>com.propertymanager.app</key>
+        <string>PropertyManager_Distribution</string>
+    </dict>
+    
+    <!-- 签名风格 -->
+    <key>signingStyle</key>
+    <string>manual</string>
+    
+    <!-- 签名证书 -->
+    <key>signingCertificate</key>
+    <string>iOS Distribution</string>
+    
+    <!-- 配置文件类型 -->
+    <key>provisioningType</key>
+    <string>distribution</string>
+    
+    <!-- 包含 Swift 支持库 -->
+    <key>thinning</key>
+    <string><thin-for-all-variants></string>
+    
+    <!-- 生成 IPA 时不包含符号文件 -->
+    <key>stripSwiftSymbols</key>
+    <true/>
+</dict>
+</plist>
